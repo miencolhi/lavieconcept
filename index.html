@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Vie Concept</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La Vie Concept, moda feminina em Uberaba (MG). Elegância em cada detalhe.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap">
+<style>
+/* Layout: boutique editorial. Faixa nude do logo no topo, capa dividida (texto | foto alta),
+   coleção em grade assimétrica por look, sobre em duas colunas, rodapé espresso. */
+:root{
+  --nude:#F4E8DA;        /* fundo do logo */
+  --nude-deep:#EADACA;   /* faixas e molduras */
+  --linen:#FBF6F0;       /* fundo da página */
+  --espresso:#1C140D;    /* tipografia do logo */
+  --mocha:#6E4A3A;       /* tom do body paisley, usado como acento */
+  --muted:#7C6A5E;       /* texto secundário */
+  --line:#D9C6B4;        /* filetes */
+  --display:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;
+  --sans:"Jost","Futura","Century Gothic","Helvetica Neue",Arial,sans-serif;
+  --wrap:1180px;
+  --gutter-l:max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r:max(16px, env(safe-area-inset-right, 0px));
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{background:var(--linen);color:var(--espresso);font-family:var(--sans);font-weight:300;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--nude)}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--mocha);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+.caps{font-family:var(--sans);font-weight:500;font-size:12px;letter-spacing:.32em;text-transform:uppercase}
+.rule-caps{display:flex;align-items:center;gap:14px;color:var(--muted)}
+.rule-caps::before,.rule-caps::after{content:"";height:1px;background:currentColor;opacity:.55;flex:0 0 28px}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}
+
+/* Aviso */
+.notice{background:var(--espresso);color:var(--nude)}
+.notice .wrap{padding-block:9px;text-align:center;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:400}
+
+/* Cabeçalho */
+header.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--nude) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{height:46px;width:auto}
+.brand .wm{display:flex;flex-direction:column;line-height:1}
+.brand .wm b{font-family:var(--display);font-weight:500;font-size:26px;letter-spacing:-.01em}
+.brand .wm span{font-size:9.5px;letter-spacing:.42em;margin-top:5px;color:var(--muted);font-weight:500}
+nav.main{display:flex;gap:28px;flex-wrap:wrap}
+nav.main a{text-decoration:none;font-size:12px;letter-spacing:.26em;text-transform:uppercase;font-weight:500;padding-block:6px;border-bottom:1px solid transparent;transition:border-color .2s}
+nav.main a:hover{border-color:var(--espresso)}
+@media (max-width:720px){nav.main{display:none}.brand img{height:36px}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 28px;font-family:var(--sans);font-weight:500;font-size:12px;letter-spacing:.26em;text-transform:uppercase;text-decoration:none;border:1px solid var(--espresso);transition:background .2s,color .2s;cursor:pointer}
+.btn.solid{background:var(--espresso);color:var(--nude)}
+.btn.solid:hover{background:var(--mocha);border-color:var(--mocha)}
+.btn.ghost{background:transparent;color:var(--espresso)}
+.btn.ghost:hover{background:var(--espresso);color:var(--nude)}
+.btn svg{width:16px;height:16px}
+header.site .btn{padding:11px 18px}
+@media (max-width:420px){header.site .btn span{display:none}}
+
+/* Capa */
+.hero{background:var(--nude)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(36px,6vw,80px)}
+.hero-text{display:flex;flex-direction:column;gap:26px;min-width:0}
+.hero-mono{width:min(360px,78%);height:auto}
+.hero h1{font-size:clamp(46px,7.4vw,96px);letter-spacing:-.02em}
+.hero h1 em{font-style:italic;color:var(--mocha)}
+.hero p.lead{max-width:34ch;font-size:19px;color:var(--muted)}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero-photo{position:relative;min-width:0}
+.hero-photo .frame{aspect-ratio:4/5.4;overflow:hidden;max-width:100%}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.hero-photo::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid var(--espresso);opacity:.35;pointer-events:none}
+.hero-photo .tag{position:absolute;left:-1px;bottom:28px;background:var(--linen);padding:12px 18px;border:1px solid var(--line)}
+.hero-photo .tag b{display:block;font-family:var(--display);font-weight:400;font-size:20px;letter-spacing:0;text-transform:none}
+@media (max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero-photo::before{inset:12px -6px -12px 12px}.hero-mono{width:min(300px,82%)}}
+
+/* Seções */
+section.block{padding-block:clamp(60px,9vw,120px)}
+.sec-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;margin-bottom:clamp(36px,5vw,64px)}
+.sec-head h2{font-size:clamp(38px,5.4vw,64px);letter-spacing:-.015em}
+.sec-head h2 em{font-style:italic}
+.sec-head p{max-width:52ch;color:var(--muted)}
+
+/* Coleção */
+.look{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(14px,2vw,24px);align-items:end}
+.look + .look{margin-top:clamp(56px,8vw,104px)}
+.look .info{grid-column:span 4;display:flex;flex-direction:column;gap:16px;align-self:center;padding-right:10px;min-width:0}
+.look .info .num{font-family:var(--display);font-style:italic;font-size:22px;color:var(--mocha)}
+.look .info h3{font-size:clamp(30px,3.4vw,42px)}
+.look .info ul{list-style:none;padding:0;margin:4px 0 6px;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.look .info li{display:flex;justify-content:space-between;gap:16px;padding-block:11px;border-bottom:1px solid var(--line);font-size:15px}
+.look .info li span:last-child{color:var(--muted);text-align:right}
+.look .info .btn{align-self:flex-start}
+.ph{position:relative;overflow:hidden;background:var(--nude-deep);cursor:zoom-in;border:0;padding:0;display:block;width:100%}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.ph:hover img{transform:scale(1.04)}
+.ph figcaption{position:absolute;left:12px;bottom:12px;background:color-mix(in srgb,var(--linen) 92%,transparent);padding:6px 10px;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:500}
+.look-a .p1{grid-column:5 / span 4;aspect-ratio:3/4.4}
+.look-a .p2{grid-column:9 / span 4;aspect-ratio:3/4.4;transform:translateY(-48px)}
+.look-b .info{grid-column:9 / span 4;grid-row:1;padding-left:10px;padding-right:0}
+.look-b .p1{grid-column:1 / span 4;grid-row:1;aspect-ratio:3/4.4}
+.look-b .stack{grid-column:5 / span 4;grid-row:1;display:grid;gap:clamp(14px,2vw,24px)}
+.look-b .stack .ph{aspect-ratio:4/3.1}
+.look-b .stack .ph img{object-position:50% 30%}
+@media (max-width:860px){
+  .look{grid-template-columns:1fr 1fr}
+  .look .info,.look-b .info{grid-column:1 / -1;grid-row:auto;padding:0;order:-1}
+  .look-a .p1,.look-a .p2,.look-b .p1{grid-column:auto;grid-row:auto;transform:none}
+  .look-b .p1{grid-column:1 / -1;aspect-ratio:4/5}
+  .look-b .stack{grid-column:1 / -1;grid-row:auto;grid-template-columns:1fr 1fr}
+  .look-b .stack .ph{aspect-ratio:3/4.4}
+}
+
+.look-c .p1{transform:translateY(-48px)}
+.look-c .p2{transform:none}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);margin-top:clamp(56px,8vw,104px);padding-top:clamp(40px,6vw,72px);border-top:1px solid var(--line)}
+.duo-item{display:flex;flex-direction:column;gap:22px;min-width:0}
+.duo-item .ph{aspect-ratio:4/5}
+.duo-item .ph img{object-position:50% 25%}
+.duo-text{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.duo-text .num{font-family:var(--display);font-style:italic;font-size:22px;color:var(--mocha)}
+.duo-text h3{font-size:clamp(30px,3.4vw,42px)}
+.duo-text p{color:var(--espresso);max-width:44ch}
+.duo-text .btn{margin-top:6px}
+@media (max-width:860px){.look-c .p1{transform:none}}
+@media (max-width:620px){.duo{grid-template-columns:1fr}}
+
+/* Faixa de valores */
+.band{background:var(--nude);border-block:1px solid var(--line)}
+.band .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding-block:44px}
+.band .item{display:flex;flex-direction:column;gap:8px;text-align:center;align-items:center;min-width:0}
+.band .item b{font-family:var(--display);font-weight:400;font-size:24px}
+.band .item span{color:var(--muted);font-size:15px;max-width:30ch}
+@media (max-width:720px){.band .wrap{grid-template-columns:1fr;gap:30px}}
+
+/* Sobre */
+.about .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,90px);align-items:center}
+.about .photo{aspect-ratio:3/4;overflow:hidden;max-width:100%;margin:0;position:relative}
+.about .photo figcaption{position:absolute;left:14px;bottom:14px;background:color-mix(in srgb,var(--linen) 92%,transparent);padding:8px 12px;font-size:10.5px}
+.about .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.about .text{display:flex;flex-direction:column;gap:22px;min-width:0}
+.about h2{font-size:clamp(38px,5vw,58px)}
+.about h2 em{font-style:italic;color:var(--mocha)}
+.about p{max-width:56ch}
+.about .sig{font-family:var(--display);font-style:italic;font-size:24px}
+.about .sig small{display:block;font-family:var(--sans);font-style:normal;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+@media (max-width:820px){.about .wrap{grid-template-columns:1fr}.about .photo{aspect-ratio:4/4.2}}
+
+/* Contato */
+.contact{background:var(--nude)}
+.contact-card{max-width:760px;margin-inline:auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px}
+.contact-card img{width:min(240px,70%);height:auto}
+.contact-card h2{font-size:clamp(36px,5vw,56px)}
+.contact-card .row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.handles{display:grid;grid-template-columns:repeat(3,1fr);gap:0;width:100%;border-top:1px solid var(--line);margin-top:10px}
+.handles div{padding:22px 10px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.handles div + div{border-left:1px solid var(--line)}
+.handles b{font-weight:400;font-size:16px;overflow-wrap:anywhere}
+@media (max-width:620px){.handles{grid-template-columns:1fr}.handles div + div{border-left:0;border-top:1px solid var(--line)}}
+
+footer{background:var(--espresso);color:var(--nude)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:30px;font-size:13px;letter-spacing:.06em}
+footer .wm{height:44px;width:auto}
+footer .wm span{font-family:var(--sans);font-size:10px;letter-spacing:.38em;margin-left:10px;opacity:.75}
+footer a{color:var(--nude)}
+
+.wa-float{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:6;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--espresso);color:var(--nude);box-shadow:0 0 0 5px var(--nude),0 10px 24px rgba(28,20,13,.28);transition:background .2s,transform .2s}
+.wa-float:hover{background:var(--mocha);transform:translateY(-2px)}
+.wa-float svg{width:28px;height:28px}
+footer .wrap{padding-bottom:96px}
+@media (min-width:721px){footer .wrap{padding-bottom:30px}}
+
+/* Visualizador de foto */
+dialog.lb{border:0;padding:0;background:transparent;max-width:min(92vw,560px);max-height:92vh}
+dialog.lb::backdrop{background:rgba(28,20,13,.86)}
+dialog.lb img{max-height:86vh;width:auto;margin-inline:auto}
+dialog.lb button{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:var(--linen);color:var(--espresso);font-size:22px;line-height:1;cursor:pointer}
+dialog.lb p{color:var(--nude);text-align:center;padding-top:10px;font-size:11px;letter-spacing:.26em;text-transform:uppercase}
+</style>
+</head>
+<body>
+
+<div class="notice"><div class="wrap">Loja física em reforma · atendimento pelo WhatsApp (34) 9115-7082</div></div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="La Vie Concept, início">
+      <img src="img/logo-lavie.png" alt="La Vie Concept" width="1758" height="645">
+    </a>
+    <nav class="main" aria-label="Seções">
+      <a href="#colecao">Coleção</a>
+      <a href="#sobre">A loja</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn solid" href="https://wa.me/553491157082?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20La%20Vie%20Concept%20e%20quero%20ver%20as%20pe%C3%A7as." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.2 8.2 0 0 1 8.24 8.24c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.04-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>
+      <span>Comprar</span>
+    </a>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-text">
+        <img class="hero-mono" src="img/logo-lavie.png" alt="La Vie Concept" width="1758" height="645">
+        <div class="caps rule-caps">Moda feminina · Uberaba, MG</div>
+        <h1>Elegância em cada <em>detalhe</em></h1>
+        <p class="lead">Peças escolhidas uma a uma para a mulher que se veste com intenção. Conheça a Coleção 1 e peça o seu look direto pelo WhatsApp ou pelo Instagram.</p>
+        <div class="ctas">
+          <a class="btn solid" href="#colecao">Ver a coleção</a>
+          <a class="btn ghost" href="https://www.instagram.com/lavieconcept__/" target="_blank" rel="noopener">@lavieconcept__</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <div class="frame"><img src="img/paisley-bracos.jpg" alt="Modelo com body de tule estampa paisley e jeans wide leg com brilho"></div>
+        <div class="tag caps">Coleção 1<b>Body tule paisley</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="colecao">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="caps rule-caps">Coleção 1</div>
+        <h2>Quatro looks, <em>muitas</em> ocasiões</h2>
+        <p>Do jeans wide leg com brilho ao vestido de renda vermelho: peças para o dia, para o jantar e para a festa, todas pensadas para combinar entre si.</p>
+      </div>
+
+      <article class="look look-a">
+        <div class="info">
+          <span class="num">Look 01</span>
+          <h3>Listras &amp; jeans</h3>
+          <p>Camisa listrada azul com amarração na cintura, para usar aberta ou com nó, sobre o jeans wide leg de cintura alta.</p>
+          <ul>
+            <li><span>Camisa listrada com amarração</span><span>Azul e branco</span></li>
+            <li><span>Calça jeans wide leg</span><span>Lavagem clara com brilho</span></li>
+          </ul>
+          <a class="btn ghost" href="https://wa.me/553491157082?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20Look%2001%20%28Listras%20%26%20jeans%29%20da%20La%20Vie%20Concept.%20Pode%20me%20passar%20tamanhos%20e%20valores%3F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.2 8.2 0 0 1 8.24 8.24c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.04-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>Quero este look</a>
+        </div>
+        <button class="ph p1" type="button" data-cap="Look 01 · Listras &amp; jeans"><img src="img/listrada-frente.jpg" alt="Camisa listrada azul amarrada na cintura com jeans wide leg" loading="lazy"><figcaption>Frente</figcaption></button>
+        <button class="ph p2" type="button" data-cap="Look 01 · Listras &amp; jeans"><img src="img/listrada-perfil.jpg" alt="Vista lateral da camisa listrada com jeans wide leg" loading="lazy"><figcaption>Perfil</figcaption></button>
+      </article>
+
+      <article class="look look-b">
+        <button class="ph p1" type="button" data-cap="Look 02 · Tule paisley"><img src="img/paisley-frente.jpg" alt="Body de tule estampa paisley marrom com jeans wide leg e cinto" loading="lazy"><figcaption>Frente</figcaption></button>
+        <div class="stack">
+          <button class="ph" type="button" data-cap="Look 02 · Tule paisley"><img src="img/paisley-bracos.jpg" alt="Body de tule paisley com mangas longas" loading="lazy"><figcaption>Detalhe</figcaption></button>
+          <button class="ph" type="button" data-cap="Look 02 · Tule paisley"><img src="img/paisley-costas.jpg" alt="Costas do body de tule com jeans wide leg" loading="lazy"><figcaption>Costas</figcaption></button>
+        </div>
+        <div class="info">
+          <span class="num">Look 02</span>
+          <h3>Tule paisley</h3>
+          <p>Body de tule transparente com estampa paisley em tons de marrom e caramelo, gola alta e mangas longas. Com o mesmo jeans e um cinto de couro, vai do jantar ao happy hour.</p>
+          <ul>
+            <li><span>Body de tule estampado</span><span>Paisley marrom</span></li>
+            <li><span>Calça jeans wide leg</span><span>Lavagem clara com brilho</span></li>
+          </ul>
+          <a class="btn ghost" href="https://wa.me/553491157082?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20Look%2002%20%28Tule%20paisley%29%20da%20La%20Vie%20Concept.%20Pode%20me%20passar%20tamanhos%20e%20valores%3F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.2 8.2 0 0 1 8.24 8.24c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.04-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>Quero este look</a>
+        </div>
+      </article>
+
+      <article class="look look-a look-c">
+        <div class="info">
+          <span class="num">Look 03</span>
+          <h3>Conjunto chocolate</h3>
+          <p>Top frente única em couro sintético com amarração em ilhoses e costas nuas, com saia midi franzida na lateral. Um conjunto marrom que valoriza a silhueta.</p>
+          <ul>
+            <li><span>Top frente única com amarração</span><span>Marrom chocolate</span></li>
+            <li><span>Saia midi franzida</span><span>Marrom chocolate</span></li>
+          </ul>
+          <a class="btn ghost" href="https://wa.me/553491157082?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20Look%2003%20%28Conjunto%20chocolate%29%20da%20La%20Vie%20Concept.%20Pode%20me%20passar%20tamanhos%20e%20valores%3F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.2 8.2 0 0 1 8.24 8.24c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.04-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>Quero este look</a>
+        </div>
+        <button class="ph p1" type="button" data-cap="Look 03 · Conjunto chocolate"><img src="img/marrom-frente.jpg" alt="Conjunto marrom com top de amarração frente única e saia midi franzida" loading="lazy"><figcaption>Frente</figcaption></button>
+        <button class="ph p2" type="button" data-cap="Look 03 · Conjunto chocolate"><img src="img/marrom-costas.jpg" alt="Costas nuas do top marrom com saia midi franzida" loading="lazy"><figcaption>Costas</figcaption></button>
+      </article>
+
+      <div class="duo">
+        <article class="duo-item">
+          <button class="ph" type="button" data-cap="Look 04 · Renda vermelha"><img src="img/vestido-vermelho.jpg" alt="Vestido vermelho de renda com gola alta e barra assimétrica" loading="lazy"><figcaption>Look 04</figcaption></button>
+          <div class="duo-text">
+            <span class="num">Look 04</span>
+            <h3>Renda vermelha</h3>
+            <p>Vestido de renda vermelho com gola alta, cava americana e barra assimétrica. Para quando a ocasião pede presença.</p>
+            <a class="btn ghost" href="https://wa.me/553491157082?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20Look%2004%20%28vestido%20de%20renda%20vermelho%29%20da%20La%20Vie%20Concept.%20Pode%20me%20passar%20tamanhos%20e%20valores%3F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.2 8.2 0 0 1 8.24 8.24c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.04-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>Quero este vestido</a>
+          </div>
+        </article>
+        <article class="duo-item">
+          <button class="ph" type="button" data-cap="Novidades · Bodies estampados"><img src="img/bodies-novos.jpg" alt="Bodies de manga longa com estampa paisley verde e estampa de onça nos cabides" loading="lazy"><figcaption>Novidades</figcaption></button>
+          <div class="duo-text">
+            <span class="num">Novidades</span>
+            <h3>Bodies estampados</h3>
+            <p>O body de manga longa ganhou novas estampas: paisley em verde e bege e oncinha. Pergunte pelos tamanhos disponíveis.</p>
+            <a class="btn ghost" href="https://wa.me/553491157082?text=Ol%C3%A1%21%20Quais%20tamanhos%20e%20estampas%20dos%20bodies%20novos%20ainda%20est%C3%A3o%20dispon%C3%ADveis%3F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.2 8.2 0 0 1 8.24 8.24c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.04-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>Perguntar disponibilidade</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="item"><span class="caps">Curadoria</span><b>Peça por peça</b><span>Cada modelo é escolhido pensando em caimento e combinação.</span></div>
+      <div class="item"><span class="caps">Atendimento</span><b>WhatsApp e Instagram</b><span>Tire dúvidas de tamanho e disponibilidade por mensagem.</span></div>
+      <div class="item"><span class="caps">Uberaba, MG</span><b>Loja física em breve</b><span>Nosso espaço está em reforma para receber você.</span></div>
+    </div>
+  </div>
+
+  <section class="block about" id="sobre">
+    <div class="wrap">
+      <figure class="photo store"><img src="img/loja.jpg" alt="Interior da loja física La Vie Concept, com lustre de cristal, araras douradas, letreiro iluminado e mesa espelhada com flores"><figcaption class="caps">Nossa loja · Uberaba</figcaption></figure>
+      <div class="text">
+        <div class="caps rule-caps">A loja</div>
+        <h2>Um espaço feito para <em>você</em></h2>
+        <p>A La Vie Concept nasceu em Uberaba para quem gosta de se arrumar sem exagero: peças com bom caimento, tecidos bonitos e combinações que funcionam no dia a dia e nas ocasiões especiais.</p>
+        <p>Nossa loja física em Uberaba tem cara de camarim: lustre de cristal, araras douradas, flores frescas e um cantinho para você provar com calma. O espaço está em reforma e, enquanto isso, as novidades e o atendimento acontecem pelo WhatsApp e pelo Instagram. É só mandar mensagem para saber tamanhos, cores e disponibilidade.</p>
+        <div class="sig">Hayanne Alves<small>Proprietária · <a href="https://www.instagram.com/iamhayannealves_/" target="_blank" rel="noopener">@iamhayannealves_</a></small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block contact" id="contato">
+    <div class="wrap">
+      <div class="contact-card">
+        <img src="img/logo-lavie.png" alt="La Vie Concept" width="1758" height="645">
+        <div class="caps rule-caps">Contato</div>
+        <h2>Gostou de alguma peça?</h2>
+        <p>Mande uma mensagem com o nome do look e o seu tamanho. A gente responde com disponibilidade e formas de pagamento.</p>
+        <div class="row">
+          <a class="btn solid" href="https://wa.me/553491157082?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20La%20Vie%20Concept%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.2 8.2 0 0 1 8.24 8.24c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.04-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>Chamar no WhatsApp</a>
+          <a class="btn ghost" href="https://www.instagram.com/lavieconcept__/" target="_blank" rel="noopener">Ver o Instagram</a>
+        </div>
+        <div class="handles">
+          <div><span class="caps" style="color:var(--muted)">WhatsApp</span><b>+55 34 9115-7082</b></div>
+          <div><span class="caps" style="color:var(--muted)">Instagram</span><b>@lavieconcept__</b></div>
+          <div><span class="caps" style="color:var(--muted)">Loja física</span><b>Uberaba · em reforma</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img class="wm" src="img/logo-lavie-claro.png" alt="La Vie Concept" width="1758" height="645">
+    <div>Moda feminina · Uberaba, MG · WhatsApp +55 34 9115-7082 · <a href="https://www.instagram.com/lavieconcept__/" target="_blank" rel="noopener">@lavieconcept__</a></div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/553491157082?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20La%20Vie%20Concept." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.2 8.2 0 0 1 8.24 8.24c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.04-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg></a>
+
+<dialog class="lb" id="lb" aria-label="Foto ampliada">
+  <img id="lb-img" src="" alt="">
+  <button type="button" id="lb-close" aria-label="Fechar">×</button>
+  <p id="lb-cap"></p>
+</dialog>
+
+<script>
+(function(){
+  var d=document.getElementById('lb'),im=document.getElementById('lb-img'),cap=document.getElementById('lb-cap');
+  if(!d||typeof d.showModal!=='function')return;
+  document.querySelectorAll('.ph').forEach(function(b){
+    b.addEventListener('click',function(){
+      var i=b.querySelector('img');im.src=i.src;im.alt=i.alt;cap.textContent=b.dataset.cap||'';d.showModal();
+    });
+  });
+  document.getElementById('lb-close').addEventListener('click',function(){d.close()});
+  d.addEventListener('click',function(e){if(e.target===d)d.close()});
+})();
+</script>
+</body>
+</html>
