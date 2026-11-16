@@ -164,10 +164,11 @@ section.block{padding-block:clamp(60px,9vw,120px)}
 .contact-card h2{font-size:clamp(36px,5vw,56px)}
 .contact-card .row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
 .handles{display:grid;grid-template-columns:repeat(3,1fr);gap:0;width:100%;border-top:1px solid var(--line);margin-top:10px}
-.handles div{padding:22px 10px;display:flex;flex-direction:column;gap:6px;min-width:0}
-.handles div + div{border-left:1px solid var(--line)}
+.handles > *{padding:22px 10px;display:flex;flex-direction:column;gap:6px;min-width:0;color:inherit;text-decoration:none;transition:background .2s}
+.handles a:hover b,.handles a:focus-visible b{text-decoration:underline;text-underline-offset:4px}
+.handles > * + *{border-left:1px solid var(--line)}
 .handles b{font-weight:400;font-size:16px;overflow-wrap:anywhere}
-@media (max-width:620px){.handles{grid-template-columns:1fr}.handles div + div{border-left:0;border-top:1px solid var(--line)}}
+@media (max-width:620px){.handles{grid-template-columns:1fr}.handles > * + *{border-left:0;border-top:1px solid var(--line)}}
 
 footer{background:var(--espresso);color:var(--nude)}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:30px;font-size:13px;letter-spacing:.06em}
@@ -191,7 +192,7 @@ dialog.lb p{color:var(--nude);text-align:center;padding-top:10px;font-size:11px;
 </head>
 <body>
 
-<div class="notice"><div class="wrap">Loja física em reforma · atendimento pelo WhatsApp (34) 9115-7082</div></div>
+<div class="notice"><div class="wrap">Loja física em reforma · atendimento pelo <a href="https://wa.me/553491157082?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20La%20Vie%20Concept." target="_blank" rel="noopener" style="color:inherit">WhatsApp (34) 9115-7082</a></div></div>
 
 <header class="site">
   <div class="wrap">
@@ -342,8 +343,8 @@ dialog.lb p{color:var(--nude);text-align:center;padding-top:10px;font-size:11px;
           <a class="btn ghost" href="https://www.instagram.com/lavieconcept__/" target="_blank" rel="noopener">Ver o Instagram</a>
         </div>
         <div class="handles">
-          <div><span class="caps" style="color:var(--muted)">WhatsApp</span><b>+55 34 9115-7082</b></div>
-          <div><span class="caps" style="color:var(--muted)">Instagram</span><b>@lavieconcept__</b></div>
+          <a href="https://wa.me/553491157082?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20La%20Vie%20Concept." target="_blank" rel="noopener"><span class="caps" style="color:var(--muted)">WhatsApp</span><b>+55 34 9115-7082</b></a>
+          <a href="https://www.instagram.com/lavieconcept__/" target="_blank" rel="noopener"><span class="caps" style="color:var(--muted)">Instagram</span><b>@lavieconcept__</b></a>
           <div><span class="caps" style="color:var(--muted)">Loja física</span><b>Uberaba · em reforma</b></div>
         </div>
       </div>
@@ -354,7 +355,7 @@ dialog.lb p{color:var(--nude);text-align:center;padding-top:10px;font-size:11px;
 <footer>
   <div class="wrap">
     <img class="wm" src="img/logo-lavie-claro.png" alt="La Vie Concept" width="1758" height="645">
-    <div>Moda feminina · Uberaba, MG · WhatsApp +55 34 9115-7082 · <a href="https://www.instagram.com/lavieconcept__/" target="_blank" rel="noopener">@lavieconcept__</a></div>
+    <div>Moda feminina · Uberaba, MG · <a href="https://wa.me/553491157082?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20La%20Vie%20Concept." target="_blank" rel="noopener">WhatsApp +55 34 9115-7082</a> · <a href="https://www.instagram.com/lavieconcept__/" target="_blank" rel="noopener">@lavieconcept__</a></div>
   </div>
 </footer>
 
